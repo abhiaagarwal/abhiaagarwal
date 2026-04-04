@@ -6,6 +6,8 @@
         "dev": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
+        "preview:worker": "wrangler dev",
+        "deploy": "wrangler deploy",
         "astro": "astro",
         "format": "prettier --write ."
     },

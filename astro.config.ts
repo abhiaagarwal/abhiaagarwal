@@ -30,6 +30,7 @@ const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV, process.cwd(), "");
 // https://astro.build/config
 export default defineConfig({
     site: PUBLIC_SITE_URL ?? "http://localhost:4321",
+    output: "static",
     prefetch: true,
     //trailingSlash: "always",
     fonts: [
