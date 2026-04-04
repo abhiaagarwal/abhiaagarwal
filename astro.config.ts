@@ -32,38 +32,38 @@ export default defineConfig({
     site: PUBLIC_SITE_URL ?? "http://localhost:4321",
     prefetch: true,
     //trailingSlash: "always",
+    fonts: [
+        {
+            provider: fontProviders.fontsource(),
+            name: "Lora",
+            cssVariable: "--font-lora",
+            weights: ["300 600"],
+            fallbacks: ["serif"],
+            subsets: ["latin"],
+        },
+        {
+            provider: fontProviders.fontsource(),
+            name: "Fira Code",
+            cssVariable: "--font-fira-code",
+            weights: ["300 600"],
+            fallbacks: ["monospace"],
+            subsets: ["latin"],
+        },
+        {
+            provider: fontProviders.fontsource(),
+            name: "Open Sans",
+            cssVariable: "--font-open-sans",
+            weights: ["300 600"],
+            fallbacks: ["sans-serif"],
+            subsets: ["latin"],
+        },
+    ],
     vite: {
         plugins: [tailwindcss(), devtoolsJson()],
     },
     experimental: {
         clientPrerender: true,
-        failOnPrerenderConflict: true,
-        fonts: [
-            {
-                provider: fontProviders.fontsource(),
-                name: "Lora",
-                cssVariable: "--font-lora",
-                weights: ["300 600"],
-                fallbacks: ["serif"],
-                subsets: ["latin"],
-            },
-            {
-                provider: fontProviders.fontsource(),
-                name: "Fira Code",
-                cssVariable: "--font-fira-code",
-                weights: ["300 600"],
-                fallbacks: ["monospace"],
-                subsets: ["latin"],
-            },
-            {
-                provider: fontProviders.fontsource(),
-                name: "Open Sans",
-                cssVariable: "--font-open-sans",
-                weights: ["300 600"],
-                fallbacks: ["sans-serif"],
-                subsets: ["latin"],
-            },
-        ],
+        rustCompiler: true,
     },
     markdown: {
         remarkPlugins: [
