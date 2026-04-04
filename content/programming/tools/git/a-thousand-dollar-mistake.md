@@ -16,6 +16,6 @@ Ah. My checkout job has been taking 50 seconds in CircleCI. It's driven me mad. 
 
 And that's when I learned that indeed, on _every_ single CCI pipeline, on _every_ single job that calls  `git checkout`; we had been downloading this DuckDB file. A file only used for local development.
 
-Setting [GIT_LFS_SKIP_SMUDGE=1](https://stackoverflow.com/questions/42019529/how-to-clone-pull-a-git-repository-ignoring-lfs) instantly solved the problems. Checkouts are now 2 seconds at _the most_. And presumably, next month, I won't be getting the same message.
+Setting [`GIT_LFS_SKIP_SMUDGE=1`](https://stackoverflow.com/questions/42019529/how-to-clone-pull-a-git-repository-ignoring-lfs) instantly solved the problems. Checkouts are now 2 seconds at _the most_. And presumably, next month, I won't be getting the same message.
 
 I wish I had some profound lesson here, a tale for what I learned from this experience, a promise that I will be more vigilant in the future. But really, the only thing I feel is a prolonged sense of, _god dammit_.
