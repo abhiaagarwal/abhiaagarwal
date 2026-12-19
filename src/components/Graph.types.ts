@@ -21,20 +21,16 @@ interface NodeKeyMap {
     parentIndex: "p";
 }
 
-interface DataKeyMap {
-    nodes: "n";
-    hierarchicalLinks: "h";
-    backlinks: "b";
-    rootIndex: "r";
-}
-
 export type CompressedIndexedGraphNode = {
     [K in keyof IndexedGraphNode as NodeKeyMap[K]]: IndexedGraphNode[K];
 };
 
-export type CompressedOptimizedGraphData = {
-    [K in keyof OptimizedGraphData as DataKeyMap[K]]: OptimizedGraphData[K];
-};
+export interface CompressedOptimizedGraphData {
+    n: CompressedIndexedGraphNode[];
+    h: OptimizedGraphData["hierarchicalLinks"];
+    b: OptimizedGraphData["backlinks"];
+    r: OptimizedGraphData["rootIndex"];
+}
 
 /**
  * Converts full format to compressed format for serialization

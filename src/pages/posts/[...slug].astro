@@ -201,27 +201,34 @@ const feeds = generateFeedUrls(siteUrl);
                 </>
             )
         }
-        {
-            backlinkData.length > 0 && (
-                <div data-pagefind-ignore>
-                    <hr class="border-dark-gray" />
-                    <h2 class="mb-2 font-serif text-xl font-semibold">
-                        Backlinks
-                    </h2>
-                    <ul class="list-disc pl-5">
-                        {backlinkData.map((link) => (
-                            <li>
-                                <a href={link.url} class="text-dark-grey">
-                                    {link.title}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            )
-        }
+        {backlinkData.length > 0 && (
+            <section
+                aria-labelledby="backlinks-heading"
+                class="border-s-2 border-light-gray ps-4"
+                data-pagefind-ignore
+            >
+                <h2
+                    id="backlinks-heading"
+                    class="mb-2 font-serif text-lg font-semibold text-dark"
+                >
+                    Backlinks
+                </h2>
+                <ul class="space-y-1" role="list">
+                    {backlinkData.map((link) => (
+                        <li>
+                            <a
+                                href={link.url}
+                                class="wrap-break-word text-dark-gray underline decoration-gray underline-offset-4 transition-colors hover:text-primary hover:decoration-current focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            >
+                                {link.title}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        )}
         <Fragment data-pagefind-ignore>
-            <hr class="my-6 border-dark-gray" />
+            {backlinkData.length === 0 && <hr class="my-6 border-dark-gray" />}
             <Giscus />
         </Fragment>
     </div>

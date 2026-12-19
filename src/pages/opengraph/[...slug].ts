@@ -28,8 +28,8 @@ const pages: Record<string, Page> = Object.fromEntries(
         ]),
 );
 
-export const { getStaticPaths, GET } = OGImageRoute({
-    param: "slug",
+export const { getStaticPaths, GET } = await OGImageRoute({
+    getSlug: (path) => `${path}.png`,
     pages: pages,
     getImageOptions: (_path, page: Page) => {
         return {

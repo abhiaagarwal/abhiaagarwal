@@ -1,0 +1,13 @@
+minimumReleaseAgeExclude:
+  - '@tsrs/win32-x64@7.1.0'
+  - tsrs@7.1.0
+allowBuilds:
+  esbuild: true
+  workerd: true
+overrides:
+  # The CSV loader still declares an Astro 5 peer range.
+  '@ascorbic/csv-loader@2.0.3>astro:peer': '^4.14.0 || ^5.0.0-beta.0 || ^7.5.2'
+  '@ascorbic/loader-utils@1.0.2>astro:peer': '^4.14.0 || ^5.0.0-beta.0 || ^7.5.2'
+  # Use Astro's Sharp version for favicon generation so the build loads one libvips.
+  'favilib@1.0.5>sharp:prod': '^0.35.4'
+shellEmulator: true
