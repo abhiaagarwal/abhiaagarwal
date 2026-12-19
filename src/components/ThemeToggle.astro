@@ -2,7 +2,7 @@
 import Eclipse from "@lucide/astro/icons/eclipse";
 import Moon from "@lucide/astro/icons/moon";
 import Sun from "@lucide/astro/icons/sun";
-import type { AstroComponentFactory } from "astro/runtime/server/render/astro/index.js";
+import type { AstroComponent } from "@lucide/astro";
 
 interface Props {
     className?: string;
@@ -10,7 +10,7 @@ interface Props {
 
 const { className } = Astro.props;
 
-const themeConfig: Record<string, { Icon: AstroComponentFactory }> = {
+const themeConfig: Record<string, { Icon: AstroComponent }> = {
     light: { Icon: Sun },
     dark: { Icon: Moon },
     system: { Icon: Eclipse },

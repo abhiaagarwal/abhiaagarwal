@@ -1,8 +1,8 @@
 ---
-import type { Icon } from "@lucide/astro";
+import type { AstroComponent } from "@lucide/astro";
 
 export interface FilterItem {
-    icon?: typeof Icon;
+    icon?: AstroComponent;
     text: string;
     value: string;
     description?: string;

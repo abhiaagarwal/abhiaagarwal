@@ -1,6 +1,6 @@
 ---
 import SearchIcon from "@lucide/astro/icons/search";
-import PagefindSearch from "astro-pagefind/components/Search";
+import PagefindSearch from "astro-pagefind/components/Search.astro";
 
 interface Props {
     className?: string;
@@ -40,11 +40,10 @@ const { className } = Astro.props;
         </div>
         <div class="p-4">
             <PagefindSearch
-                id="pagefind-search"
                 className="pagefind-ui"
-                uiOptions={{
-                    showImages: false,
-                    resetStyles: false,
+                searchboxOptions={{
+                    id: "pagefind-search",
+                    "show-images": "false",
                 }}
             />
         </div>

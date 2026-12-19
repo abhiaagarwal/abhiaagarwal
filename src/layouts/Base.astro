@@ -1,5 +1,4 @@
 ---
-import { SEO } from "astro-seo";
 import "../global.css";
 import Footer from "./Footer.astro";
 import Nav from "./Nav.astro";
@@ -134,73 +133,58 @@ const breadcrumbStructuredData = breadcrumbs && breadcrumbs.length > 0 ? {
         
         <link rel="preconnect" href="https://giscus.app" crossorigin />
         
-        <SEO
-            title={title}
-            titleTemplate="%s | Abhi Agarwal"
-            description={description}
-            canonical={canonical ?? currentUrl}
-            noindex={noindex}
-            nofollow={noindex}
-            openGraph={{
-                basic: {
-                    title: title,
-                    type: type,
-                    image: ogImage,
-                    url: currentUrl,
-                },
-                optional: {
-                    description: description,
-                    siteName: "Abhi Agarwal",
-                    locale: "en_US",
-                },
-                image: {
-                    url: ogImage,
-                    type: "image/png",
-                    width: 1200,
-                    height: 630,
-                    alt: `${title} | Abhi Agarwal`,
-                },
-                article: type === "article" ? {
-                    publishedTime: publishedTimeString,
-                    modifiedTime: modifiedTimeString,
-                    authors: [author],
-                    section: "Technology",
-                    tags: tags,
-                } : undefined,
-            }}
-            twitter={{
-                card: "summary_large_image",
-                site: "@abhiaagarwal",
-                creator: "@abhiaagarwal",
-                title: title,
-                description: description,
-                image: ogImage,
-                imageAlt: `${title} - Abhi Agarwal`,
-            }}
-            extend={{
-                link: [
-                    { rel: "sitemap", href: "/sitemap-index.xml" },
-                    ...(feeds ? [
-                        { rel: "alternate", type: "application/rss+xml", title: "Abhi Agarwal - RSS Feed", href: feeds.rss },
-                        { rel: "alternate", type: "application/atom+xml", title: "Abhi Agarwal - Atom Feed", href: feeds.atom },
-                    ] : []),
-                ],
-                meta: [
-                    { name: "author", content: author },
-                    { name: "theme-color", content: "#18181b" },
-                    { name: "color-scheme", content: "light dark" },
-                    { property: "article:author", content: author },
-                    ...(tags.length > 0 ? [{ name: "keywords", content: tags.join(", ") }] : []),
-                ],
-            }}
-        />
+        {title && <title>{title} | Abhi Agarwal</title>}
+        <link rel="canonical" href={canonical || currentUrl} />
+        {description && <meta name="description" content={description} />}
+        <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+        <meta name="author" content={author} />
+        <meta name="theme-color" content="#18181b" />
+        <meta name="color-scheme" content="light dark" />
+        {tags.length > 0 && <meta name="keywords" content={tags.join(", ")} />}
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        {feeds && (
+            <>
+                <link rel="alternate" type="application/rss+xml" title="Abhi Agarwal - RSS Feed" href={feeds.rss} />
+                <link rel="alternate" type="application/atom+xml" title="Abhi Agarwal - Atom Feed" href={feeds.atom} />
+            </>
+        )}
+
+        <meta property="og:title" content={title} />
+        <meta property="og:type" content={type} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={currentUrl} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:site_name" content="Abhi Agarwal" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:image:url" content={ogImage} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${title} | Abhi Agarwal`} />
+        <meta property="article:author" content={author} />
+        {type === "article" && (
+            <>
+                <meta property="article:published_time" content={publishedTimeString} />
+                <meta property="article:modified_time" content={modifiedTimeString} />
+                <meta property="article:section" content="Technology" />
+                {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+            </>
+        )}
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@abhiaagarwal" />
+        <meta name="twitter:creator" content="@abhiaagarwal" />
+        {title && <meta name="twitter:title" content={title} />}
+        {description && <meta name="twitter:description" content={description} />}
+        <meta name="twitter:image" content={ogImage} />
+        <meta name="twitter:image:alt" content={`${title} - Abhi Agarwal`} />
         <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
         {breadcrumbStructuredData && (
             <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbStructuredData)} />
         )}
         {/* This script was purposefully not bundled to prevent FOUC. I minified it with terser manually. Refer to util/theme-switch.ts for the source. */}
         <script is:inline>
-window.THEME_KEY="theme-preference";window.THEMES=["light","dark","system"];window.applyEffectiveTheme=e=>{const t="dark"===e||"system"===e&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=t?"dark":"light"};window.setThemePreference=e=>{const t=e&&window.THEMES.includes(e)?e:"system";document.documentElement.dataset.themePreference=t,localStorage.setItem(window.THEME_KEY,t),window.applyEffectiveTheme(t)};window.getCurrentPreference=()=>{const e=document.documentElement.dataset.themePreference;return e&&window.THEMES.includes(e)?e:"system"};const e=localStorage.getItem(window.THEME_KEY);window.setThemePreference(e);window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",(()=>{"system"===window.getCurrentPreference()&&window.applyEffectiveTheme("system")}))
+window.THEME_KEY="theme-preference";window.THEMES=["light","dark","system"];window.applyEffectiveTheme=e=>{const t="dark"===e||"system"===e&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=t?"dark":"light"};window.setThemePreference=e=>{const t=e&&window.THEMES.includes(e)?e:"system";document.documentElement.dataset.themePreference=t;localStorage.setItem(window.THEME_KEY,t);window.applyEffectiveTheme(t)};window.getCurrentPreference=()=>{const e=document.documentElement.dataset.themePreference;return e&&window.THEMES.includes(e)?e:"system"};const e=localStorage.getItem(window.THEME_KEY);window.setThemePreference(e);window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",(()=>{if("system"===window.getCurrentPreference())window.applyEffectiveTheme("system")}))
         </script>
         <Font cssVariable="--font-lora" preload />
         <Font cssVariable="--font-fira-code" preload />
